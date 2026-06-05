@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Great Earth – Good Life, Great Earth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:       #ffffff;
+      --off-white:   #f7f6f2;
+      --sand:        #ede8e0;
+      --green:       #4a7c59;
+      --green-dark:  #2c3e2d;
+      --green-light: #d4e6d9;
+      --earth:       #a0785a;
+      --earth-light: #e8d9cc;
+      --text:        #1a1a1a;
+      --text-mid:    #4a4a4a;
+      --text-muted:  #888888;
+      --radius:      12px;
+      --radius-lg:   20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Nav ──────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sand);
+      padding: 0 5%;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--green-dark);
+    }
+
+    .nav-logo span {
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      background: var(--green);
+      color: var(--white) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--green-dark) !important; color: var(--white); }
+
+    /* ── Hero ─────────────────────────────────────────────────── */
+    .hero {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 100px 5% 90px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      min-height: 560px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--green);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--green-light);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 420px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--green-dark);
+      padding: 0.85rem 1.8rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      border: 1.5px solid rgba(255,255,255,0.35);
+      color: var(--white);
+      padding: 0.85rem 1.8rem;
+      border-radius: 100px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .stat-card .number {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-card .label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.4;
+    }
+
+    .hero-tagline {
+      background: var(--green);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--white);
+      font-style: italic;
+    }
+
+    /* ── Trust bar ────────────────────────────────────────────── */
+    .trust-bar {
+      background: var(--sand);
+      padding: 1.1rem 5%;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-mid);
+    }
+
+    .trust-icon {
+      width: 18px;
+      height: 18px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trust-icon svg { width: 10px; height: 10px; }
+
+    /* ── Section base ─────────────────────────────────────────── */
+    section { padding: 90px 5%; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--green-dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-mid);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    /* ── Vad vi gör ───────────────────────────────────────────── */
+    .what-we-do {
+      background: var(--white);
+    }
+
+    .what-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 3.5rem;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .category-pill {
+      background: var(--off-white);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      transition: background 0.2s, transform 0.15s;
+      cursor: default;
+    }
+
+    .category-pill:hover {
+      background: var(--green-light);
+      transform: translateY(-2px);
+    }
+
+    .category-pill .cat-icon { font-size: 1.4rem; margin-bottom: 0.4rem; }
+
+    .category-pill .cat-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .category-pill .cat-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .what-text .bullet-list {
+      list-style: none;
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .what-text .bullet-list li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+
+    .bullet-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-top: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    /* ── Hur vi jobbar ────────────────────────────────────────── */
+    .how-we-work {
+      background: var(--off-white);
+    }
+
+    .how-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(44,62,45,0.08);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-icon.green  { background: var(--green-light); }
+    .card-icon.earth  { background: var(--earth-light); }
+    .card-icon.sand   { background: var(--sand); }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      font-size: 0.875rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ── Unika egenskaper ─────────────────────────────────────── */
+    .unique {
+      background: var(--green-dark);
+      color: var(--white);
+    }
+
+    .unique .section-title { color: var(--white); }
+    .unique .section-sub { color: rgba(255,255,255,0.65); }
+
+    .unique-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 3.5rem;
+    }
+
+    .unique-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem;
+      transition: background 0.2s;
+    }
+
+    .unique-card:hover { background: rgba(255,255,255,0.1); }
+
+    .unique-card .u-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .unique-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .unique-card p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    /* ── Målgrupper ───────────────────────────────────────────── */
+    .audiences {
+      background: var(--white);
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.75rem;
+      margin-top: 3rem;
+    }
+
+    .audience-card {
+      background: var(--off-white);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: background 0.2s, transform 0.15s;
+      cursor: default;
+    }
+
+    .audience-card:hover {
+      background: var(--green-light);
+      transform: translateY(-3px);
+    }
+
+    .audience-card .a-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+
+    .audience-card h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .audience-card p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ── CTA ──────────────────────────────────────────────────── */
+    .cta-section {
+      background: var(--sand);
+      text-align: center;
+      padding: 100px 5%;
+    }
+
+    .cta-section .section-label { justify-content: center; display: block; text-align: center; }
+    .cta-section .section-title { text-align: center; margin: 0 auto 1rem; }
+    .cta-section .section-sub   { text-align: center; margin: 0 auto 2.5rem; }
+
+    .cta-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-green:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 2px solid var(--green);
+      color: var(--green);
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover { background: var(--green); color: var(--white); }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    footer {
+      background: var(--green-dark);
+      color: rgba(255,255,255,0.65);
+      padding: 60px 5% 40px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-brand .logo span { color: var(--green-light); }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      max-width: 260px;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .footer-col h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p { font-size: 0.78rem; }
+
+    .footer-bottom .slogan {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green-light);
+      font-style: italic;
+    }
+
+    /* ── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero            { grid-template-columns: 1fr; gap: 2.5rem; min-height: auto; }
+      .what-grid       { grid-template-columns: 1fr; gap: 2.5rem; }
+      .cards-grid      { grid-template-columns: 1fr 1fr; }
+      .unique-grid     { grid-template-columns: 1fr 1fr; }
+      .audience-grid   { grid-template-columns: repeat(3, 1fr); }
+      .footer-top      { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .nav-links       { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid      { grid-template-columns: 1fr; }
+      .unique-grid     { grid-template-columns: 1fr; }
+      .audience-grid   { grid-template-columns: repeat(2, 1fr); }
+      .footer-top      { grid-template-columns: 1fr; }
+      .trust-bar       { gap: 1.25rem; }
+      .hero-stats      { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-logo">Great <span>Earth</span></div>
+    <ul class="nav-links">
+      <li><a href="#vad-vi-gor">Vad vi gör</a></li>
+      <li><a href="#hur-vi-jobbar">Hur vi jobbar</a></li>
+      <li><a href="#for-dig">För dig</a></li>
+      <li><a href="#behovstest" class="nav-cta">Gör behovstestet</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="hero-eyebrow">Good Life – Great Earth</span>
+      <h1>Feel good.<br><em>Do good.</em></h1>
+      <p class="hero-sub">Högkvalitativa kosttillskott framtagna i Sverige – behovsanpassade, certifierade och prenumererabara. Det du behöver, inget mer.</p>
+      <div class="hero-actions">
+        <a href="#behovstest" class="btn-primary">Gör behovstestet</a>
+        <a href="#vad-vi-gor" class="btn-ghost">Utforska sortimentet</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="number">39</div>
+          <div class="label">år i branschen</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">121+</div>
+          <div class="label">produkter</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">1 av 13</div>
+          <div class="label">certifierade bolag i kategorin</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">−95%</div>
+          <div class="label">plast med vårt fiberlock</div>
+        </div>
+      </div>
+      <div class="hero-tagline">
+        "Vi har inga kunder. Bara vänner."
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Trust bar ──────────────────────────────────────────── -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      Certifierade – ett av 13 bolag i kategorin
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      Dubbla kvalitetskontroller
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      Framtaget i Sverige
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      Prenumeration & refill
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 10 10" fill="none"><path d="M2 5l2 2 4-4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      Världens första fiberlock
+    </div>
+  </div>
+
+  <!-- ── Vad vi gör ──────────────────────────────────────────── -->
+  <section class="what-we-do" id="vad-vi-gor">
+    <div class="what-grid">
+      <div class="what-text">
+        <p class="section-label">Vad vi gör</p>
+        <h2 class="section-title">Kosttillskott som verkligen gör skillnad</h2>
+        <p class="section-sub">Vi utvecklar och säljer högkvalitativa vitaminer, mineraler och kosttillskott direkt till dig – med full spårbarhet på varje ingrediens och omsorg i varje kapsel.</p>
+        <ul class="bullet-list">
+          <li><span class="bullet-dot"></span>Tabletter, kapslar, gummies och pulver</li>
+          <li><span class="bullet-dot"></span>Refillpåsar för minskad miljöpåverkan</li>
+          <li><span class="bullet-dot"></span>Prenumeration – levereras hem automatiskt</li>
+          <li><span class="bullet-dot"></span>Behovstest – hitta rätt utan att gissa</li>
+        </ul>
+      </div>
+      <div class="category-grid">
+        <div class="category-pill">
+          <div class="cat-icon">💊</div>
+          <div class="cat-name">Vitaminer</div>
+          <div class="cat-desc">D3, K2, C-vitamin m.fl.</div>
+        </div>
+        <div class="category-pill">
+          <div class="cat-icon">⚡</div>
+          <div class="cat-name">Mineraler</div>
+          <div class="cat-desc">Magnesium, zink m.fl.</div>
+        </div>
+        <div class="category-pill">
+          <div class="cat-icon">✨</div>
+          <div class="cat-name">Kollagen</div>
+          <div class="cat-desc">Hud, hår & leder</div>
+        </div>
+        <div class="category-pill">
+          <div class="cat-icon">🐟</div>
+          <div class="cat-name">Omega-3</div>
+          <div class="cat-desc">Inkl. vegansk algolja</div>
+        </div>
+        <div class="category-pill">
+          <div class="cat-icon">🍄</div>
+          <div class="cat-name">Svamptillskott</div>
+          <div class="cat-desc">Lion's Mane, Reishi m.fl.</div>
+        </div>
+        <div class="category-pill">
+          <div class="cat-icon">🌿</div>
+          <div class="cat-name">Specialtillskott</div>
+          <div class="cat-desc">Ashwagandha, Q10 m.fl.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Hur vi jobbar ───────────────────────────────────────── -->
+  <section class="how-we-work" id="hur-vi-jobbar">
+    <div class="how-header">
+      <div>
+        <p class="section-label">Hur vi jobbar</p>
+        <h2 class="section-title">Kvalitet är inte ett löfte.<br>Det är ett krav.</h2>
+      </div>
+      <p class="section-sub">Vi har hållit på i 39 år. Det vi inte vet om kosttillskott är inte värt att veta.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon green">🔬</div>
+        <h3>Dubbla kvalitetskontroller</h3>
+        <p>Varje produkt genomgår två oberoende kontroller innan den når dig. Full spårbarhet på varje ingrediens – alltid.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon earth">🏅</div>
+        <h3>Certifierade</h3>
+        <p>Ett av 13 bolag i hela hälsokategorin som klarat den krävande certifieringsprocessen. Det är vi stolta över.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon sand">🇸🇪</div>
+        <h3>Framtaget i Sverige</h3>
+        <p>Produkterna utvecklas och kvalitetssäkras i Sverige. Nära, transparent och med höga krav på råvaror.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon green">🎯</div>
+        <h3>Behovsanpassat</h3>
+        <p>Vårt behovstest guidar dig till precis rätt produkter. "Det du behöver – inget mer" är inte bara en slogan.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon earth">♻️</div>
+        <h3>Världens första fiberlock</h3>
+        <p>Vi var först i världen med att byta burklocken till fiberbaserade papplock. Minskar plastanvändningen med 95 %.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon sand">💚</div>
+        <h3>Hållbarhet på riktigt</h3>
+        <p>Vi fattar ekonomiskt dåliga beslut när planeten kräver det. Hållbarhet är en del av vår själ – inte ett pr-knep.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Unika egenskaper ────────────────────────────────────── -->
+  <section class="unique">
+    <p class="section-label" style="color: var(--green-light);">Support Yourself</p>
+    <h2 class="section-title">Good Life – Great Earth</h2>
+    <p class="section-sub">Ett gott liv för dig ska inte ske på bekostnad av planeten. Det är vår övertygelse – och den syns i allt vi gör.</p>
+    <div class="unique-grid">
+      <div class="unique-card">
+        <div class="u-icon">🌱</div>
+        <h3>Prenumeration</h3>
+        <p>Välj prenumeration och få produkterna automatiskt hem. Pausa eller avsluta när du vill – inga konstigheter.</p>
+      </div>
+      <div class="unique-card">
+        <div class="u-icon">📦</div>
+        <h3>Refill</h3>
+        <p>Fyll på burken istället för att köpa ny. Refillpåsar i miljöanpassad förpackning som minskar avfallet.</p>
+      </div>
+      <div class="unique-card">
+        <div class="u-icon">🧪</div>
+        <h3>Ingrediensspårbarhet</h3>
+        <p>Du ska veta vad du får i dig. Alla ingredienser är fullt spårbara – från råvara till färdig produkt.</p>
+      </div>
+      <div class="unique-card">
+        <div class="u-icon">🤝</div>
+        <h3>Inga kunder – bara vänner</h3>
+        <p>Vi säljer inte mer än du behöver. Vi bryr oss om dig, och det syns i hur vi kommunicerar och vad vi rekommenderar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Målgrupper ──────────────────────────────────────────── -->
+  <section class="audiences" id="for-dig">
+    <p class="section-label">För dig</p>
+    <h2 class="section-title">Oavsett var du är i livet</h2>
+    <p class="section-sub">Vi har produkter för hela livscykeln – anpassade efter dina faktiska behov, inte en generell hyllsortiment.</p>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="a-icon">👩</div>
+        <h4>Kvinna</h4>
+        <p>Hormoner, PMS, klimakteriet & graviditet</p>
+      </div>
+      <div class="audience-card">
+        <div class="a-icon">👨</div>
+        <h4>Man</h4>
+        <p>Energi, träning & prestation</p>
+      </div>
+      <div class="audience-card">
+        <div class="a-icon">👶</div>
+        <h4>Barn</h4>
+        <p>Grundläggande näring för tillväxt</p>
+      </div>
+      <div class="audience-card">
+        <div class="a-icon">🧓</div>
+        <h4>Senior</h4>
+        <p>Ben, leder, hjärna & hjärta</p>
+      </div>
+      <div class="audience-card">
+        <div class="a-icon">🏃</div>
+        <h4>Aktiva</h4>
+        <p>Träning, återhämtning & uthållighet</p>
+      </div>
+      <div class="audience-card">
+        <div class="a-icon">🌿</div>
+        <h4>Veganer</h4>
+        <p>100 % växtbaserade alternativ</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ────────────────────────────────────────────────── -->
+  <section class="cta-section" id="behovstest">
+    <p class="section-label">Kom igång</p>
+    <h2 class="section-title">Vet du vad din kropp behöver?</h2>
+    <p class="section-sub">Gör vårt behovstest på tre minuter och få ett personligt förslag – utan säljpitch. Bara det du faktiskt behöver.</p>
+    <div class="cta-actions">
+      <a href="https://www.greatearth.se" class="btn-green">Gör behovstestet →</a>
+      <a href="https://www.greatearth.se" class="btn-outline">Se alla produkter</a>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">Great <span>Earth</span></div>
+        <p>Högkvalitativa kosttillskott framtagna i Sverige. Certifierade, behovsanpassade och hållbara – sedan 1986.</p>
+        <p class="footer-tagline">Good Life – Great Earth</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produkter</h4>
+        <ul>
+          <li><a href="#">Vitaminer</a></li>
+          <li><a href="#">Mineraler</a></li>
+          <li><a href="#">Kollagen</a></li>
+          <li><a href="#">Omega-3</a></li>
+          <li><a href="#">Ashwagandha</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>För dig</h4>
+        <ul>
+          <li><a href="#">Kvinna</a></li>
+          <li><a href="#">Man</a></li>
+          <li><a href="#">Barn</a></li>
+          <li><a href="#">Senior</a></li>
+          <li><a href="#">Veganer</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Om oss</h4>
+        <ul>
+          <li><a href="#">Vår historia</a></li>
+          <li><a href="#">Hållbarhet</a></li>
+          <li><a href="#">Fiberlock</a></li>
+          <li><a href="#">Certifiering</a></li>
+          <li><a href="#">Kundservice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Great Earth. Alla rättigheter förbehållna.</p>
+      <p class="slogan">Support Yourself.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
